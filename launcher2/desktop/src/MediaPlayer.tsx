@@ -28,6 +28,8 @@ const CLOSE_MS=230;
 const UP_NEXT_SECONDS=8;
 const SAVE_EVERY_MS=4000;
 const VOLUME_KEY='coco2.player-volume.v1';
+// Match the native decoder's +4 dB and 20% extra linear gain.
+const VIDEO_GAIN=10**(4/20)*1.2;
 /** A PC where the fast mode failed keeps the compatible one for a few days, then tries again
  * (a driver update may have fixed it). */
 const COMPATIBLE_KEY='coco2.player-compatible.v1';
@@ -199,6 +201,34 @@ export default function MediaPlayer({title,url,onClose,onReopen,subtitle,startAt
       });
     };
   },[url,compatible,web]);
+
+  useEffect(()=>{
+    const video=videoRef.current;
+    if(native||!video||typeof AudioContext==='undefined')return;
+    let context:AudioContext;
+    try{context=new AudioContext();}catch{return;}
+    let disposed=false,connected=false;
+    const resumeAudio=()=>{
+      void context.resume().then(()=>{
+        if(disposed||connected||context.state!=='running')return;
+        connected=true;
+        stopListening();
+        // Keep normal video audio until Web Audio is running, even if autoplay is blocked.
+        const gain=context.createGain();
+        gain.gain.value=VIDEO_GAIN;
+        gain.connect(context.destination);
+        context.createMediaElementSource(video).connect(gain);
+      }).catch(()=>{/* the video can still use its normal audio output */});
+    };
+    const stopListening=()=>{
+      window.removeEventListener('pointerup',resumeAudio);
+      window.removeEventListener('keydown',resumeAudio);
+    };
+    window.addEventListener('pointerup',resumeAudio);
+    window.addEventListener('keydown',resumeAudio);
+    resumeAudio();
+    return()=>{disposed=true;stopListening();void context.close().catch(()=>{});};
+  },[native,url]);
 
   // The viewer's volume carries over between films; timers and fullscreen never outlive the player.
   useEffect(()=>{

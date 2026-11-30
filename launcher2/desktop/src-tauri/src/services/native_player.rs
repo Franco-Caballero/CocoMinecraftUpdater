@@ -361,7 +361,9 @@ mod win {
         static EXPLAINED:std::sync::atomic::AtomicBool=std::sync::atomic::AtomicBool::new(false);
         let mut cached=INSTANCE.lock().map_err(|_|"Decoder unavailable")?;
         if let Some(instance)=*cached{return Ok(instance);}
-        let base=["--ignore-config","--no-osd","--no-video-title-show","--no-sub-autodetect-file","--no-stats","--no-media-library","--network-caching=1000"];
+        // Apply +4 dB and 20% extra linear gain without changing the 0–100% controls.
+        let gain=format!("--gain={}",10.0_f64.powf(4.0/20.0)*1.2);
+        let base=["--ignore-config","--no-osd","--no-video-title-show","--no-sub-autodetect-file","--no-stats","--no-media-library","--network-caching=1000",&gain];
         let rebuild=rebuild_cache_marker().is_some_and(|marker|marker.exists());
         let started=std::time::Instant::now();
         let mut logging=Vec::new();
