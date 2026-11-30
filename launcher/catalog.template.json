@@ -5554,11 +5554,11 @@
       "id": "dorian-gray-2009",
       "name": "Dorian Gray",
       "ui": {
-        "badge": "Pel?cula",
+        "badge": "Película",
         "accentColor": "#367284",
         "imagePath": "assets/experiences/dorian-gray.jpg"
       },
-      "description": "En el Londres victoriano, el joven Dorian Gray desea conservar su belleza para siempre. Su retrato empieza a cargar con las marcas que el tiempo y sus actos dejan en ?l. Fantas?a g?tica de Oliver Parker (2009), basada en la novela de Oscar Wilde, con Ben Barnes y Colin Firth.",
+      "description": "En el Londres victoriano, el joven Dorian Gray desea conservar su belleza para siempre. Su retrato empieza a cargar con las marcas que el tiempo y sus actos dejan en él. Fantasía gótica de Oliver Parker (2009), basada en la novela de Oscar Wilde, con Ben Barnes y Colin Firth.",
       "instanceId": "dorian-gray-2009",
       "managementMode": "managed",
       "runtime": {
@@ -5579,7 +5579,7 @@
           "subtitles": [
             {
               "id": "spa",
-              "label": "Espa?ol",
+              "label": "Español",
               "language": "es",
               "format": "srt",
               "url": "https://github.com/Franco-Caballero/CocoMinecraftUpdater/releases/download/dorian-gray-2009/Dorian.Gray.2009.spa.srt",
@@ -5601,7 +5601,7 @@
             "subtitles": [
               {
                 "id": "spa",
-                "label": "Espa?ol",
+                "label": "Español",
                 "language": "es",
                 "format": "srt",
                 "url": "https://github.com/Franco-Caballero/CocoMinecraftUpdater/releases/download/dorian-gray-2009/Dorian.Gray.2009.spa.srt",
