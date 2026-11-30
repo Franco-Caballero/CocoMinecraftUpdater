@@ -2304,5 +2304,19 @@
     "executable": "",
     "launchArguments": [],
     "hostingMode": ""
+  },
+  {
+    "id": "dorian-gray-2009",
+    "instanceId": "dorian-gray-2009",
+    "name": "Dorian Gray",
+    "image": "/covers/dorian-gray.jpg.webp",
+    "description": "En el Londres victoriano, el joven Dorian Gray desea conservar su belleza para siempre. Su retrato empieza a cargar con las marcas que el tiempo y sus actos dejan en ?l. Fantas?a g?tica de Oliver Parker (2009), basada en la novela de Oscar Wilde, con Ben Barnes y Colin Firth.",
+    "workflow": "coco-media",
+    "minecraftVersion": "",
+    "loader": "",
+    "requiredFiles": [],
+    "executable": "",
+    "launchArguments": [],
+    "hostingMode": ""
   }
 ]

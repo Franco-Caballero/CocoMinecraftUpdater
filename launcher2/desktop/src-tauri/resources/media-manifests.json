@@ -697,5 +697,33 @@
         ]
       }
     ]
+  },
+  {
+    "id": "dorian-gray-2009",
+    "name": "Dorian Gray",
+    "type": "movie",
+    "episodes": [
+      {
+        "id": "dorian-gray-2009",
+        "title": "Dorian Gray (2009)",
+        "fileName": "Dorian.Gray.2009.720p.mp4",
+        "streamUrl": "https://github.com/Franco-Caballero/CocoMinecraftUpdater/releases/download/dorian-gray-2009/Dorian.Gray.2009.720p.mp4",
+        "sourceUrl": "https://github.com/Franco-Caballero/CocoMinecraftUpdater/releases/download/dorian-gray-2009/Dorian.Gray.2009.720p.mp4",
+        "size": 786536571,
+        "sha256": "335dbc7e34f0a0ce82583f889b8b18f27736b47cecaa5d11294158f42e019203",
+        "subtitles": [
+          {
+            "id": "spa",
+            "label": "Espa?ol",
+            "language": "es",
+            "format": "srt",
+            "url": "https://github.com/Franco-Caballero/CocoMinecraftUpdater/releases/download/dorian-gray-2009/Dorian.Gray.2009.spa.srt",
+            "size": 66134,
+            "sha256": "53c4fa97caffd3b9f0525e743e79e4e3de9be57c876b89e03a410e96cec519a3",
+            "default": true
+          }
+        ]
+      }
+    ]
   }
 ]
