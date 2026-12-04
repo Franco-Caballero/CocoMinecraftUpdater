@@ -151,26 +151,67 @@ body{background:#0b0a0f}
    only .card-surface leans, and the buttons float above it on their own steadier layer. */
 .coco2-desktop .experience-card{position:relative;display:block;border:0;border-radius:6px;background:none;box-shadow:none;overflow:visible;cursor:pointer;user-select:none;-webkit-user-select:none;animation:coco-card-in .52s var(--snap) backwards;animation-delay:calc(min(var(--index,0),16)*26ms);contain:layout}
 .coco2-desktop .experience-card[data-flip-entry=managed]{animation:none}
-.coco2-desktop .card-surface{position:relative;border-radius:inherit;background:var(--ink-3);overflow:hidden;transition:transform .28s var(--snap),box-shadow .28s var(--snap)}
+.coco2-desktop .card-surface{position:relative;border-radius:inherit;background:var(--ink-3);overflow:hidden;transition:transform var(--tilt-time,.28s) var(--snap),box-shadow var(--tilt-time,.28s) var(--snap),--sheen-x var(--tilt-time,.28s) var(--snap),--sheen-y var(--tilt-time,.28s) var(--snap),--lean-x var(--tilt-time,.28s) var(--snap),--lean-y var(--tilt-time,.28s) var(--snap)}
 .coco2-desktop .experience-card img{-webkit-user-drag:none}
 .coco2-desktop .coco-bar{user-select:none;-webkit-user-select:none}
 .coco2-desktop .coco-stage{user-select:none;-webkit-user-select:none}
 .coco2-desktop .coco-stage img{-webkit-user-drag:none}
 .coco2-desktop .coco-bar input,.coco2-desktop .coco-bar textarea{user-select:text;-webkit-user-select:text}
-.coco2-desktop .experience-card:hover,.coco2-desktop .experience-card:focus-within{transform:none;box-shadow:none;z-index:2}
-.coco2-desktop .experience-card:hover .card-surface,.coco2-desktop .experience-card:focus-within .card-surface{transform:perspective(620px) translateY(-6px) scale(1.035) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));box-shadow:0 26px 44px #000d,0 0 34px color-mix(in srgb,var(--hot) 30%,transparent)}
-.coco2-desktop .experience-card:active .card-surface{transform:perspective(620px) translateY(-1px) scale(.985) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
+.coco2-desktop .experience-card:hover,.coco2-desktop .experience-card:has(:focus-visible){transform:none;box-shadow:none;z-index:2}
+/* Small cards lean further than the pointer math says and settle faster; the wide "Último
+   agregado" keeps the original lean and pace. */
+.coco2-desktop .experience-card{--tilt-gain:1.36;--tilt-time:.19s}
+.coco2-desktop .coco-latest-card{--tilt-gain:1;--tilt-time:.28s}
+.coco2-desktop .experience-card:hover .card-surface,.coco2-desktop .experience-card:has(:focus-visible) .card-surface{transform:perspective(620px) translateY(-6px) scale(1.077) rotateX(calc(var(--tilt-x,0deg)*var(--tilt-gain))) rotateY(calc(var(--tilt-y,0deg)*var(--tilt-gain)));box-shadow:calc(var(--lean-x)*-2.1px) calc(5px + var(--lean-y)*-1.6px) 10px #000000c9,calc(var(--lean-x)*-10.2px) calc(28px + var(--lean-y)*-8.7px) 50px #000,0 0 34px color-mix(in srgb,var(--hot) 30%,transparent)}
+.coco2-desktop .experience-card:active .card-surface{transform:perspective(620px) translateY(-1px) scale(.985) rotateX(calc(var(--tilt-x,0deg)*var(--tilt-gain))) rotateY(calc(var(--tilt-y,0deg)*var(--tilt-gain)))}
 /* Lifts with the card but neither leans, grows nor follows the pointer: the corner under the
    pointer leans away, so anything that moved with it would drift out of the card. */
-.coco2-desktop .card-float{position:absolute;inset:0;z-index:6;pointer-events:none;transition:transform .28s var(--snap)}
-.coco2-desktop .experience-card:hover .card-float,.coco2-desktop .experience-card:focus-within .card-float{transform:translateY(-6px)}
+.coco2-desktop .card-float{position:absolute;inset:0;z-index:6;pointer-events:none;transition:transform var(--tilt-time,.28s) var(--snap)}
+.coco2-desktop .experience-card:hover .card-float,.coco2-desktop .experience-card:has(:focus-visible) .card-float{transform:translateY(-6px)}
 .coco2-desktop .card-float .card-actions{right:12px;top:12px}
 .coco2-desktop .card-float .card-actions{pointer-events:auto}
-/* A light that orbits the edge of the hovered card, and a glare under the pointer. */
+/* A light that orbits the edge of the hovered card, a holographic foil and a glare under the pointer. */
 .coco2-desktop .card-surface::before{content:"";position:absolute;inset:0;z-index:5;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--orbit,0deg),var(--hot),var(--gold) 18%,transparent 38%,transparent 62%,var(--hot-deep) 82%,var(--hot));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;pointer-events:none;transition:opacity .22s}
-.coco2-desktop .experience-card:hover .card-surface::before,.coco2-desktop .experience-card:focus-within .card-surface::before{opacity:1;animation:coco-orbit 3.2s linear infinite}
-.coco2-desktop .card-surface::after{content:"";position:absolute;inset:0;z-index:3;background:radial-gradient(260px circle at var(--glare-x,50%) var(--glare-y,0%),#ffffff38,transparent 62%);opacity:0;pointer-events:none;transition:opacity .22s;mix-blend-mode:screen}
-.coco2-desktop .experience-card:hover .card-surface::after{opacity:1}
+.coco2-desktop .experience-card:hover .card-surface::before,.coco2-desktop .experience-card:has(:focus-visible) .card-surface::before{opacity:1;animation:coco-orbit 3.2s linear infinite}
+/* Light that behaves like real light. The lamp stays still and the CARD moves: the corner under
+   the pointer is pressed away, so the reflection appears on the opposite side, the one rising
+   toward the viewer (--sheen-x/y, the pointer mirrored through the centre). These variables are
+   animated with the same duration and curve as the tilt itself, so the light follows the card's
+   lean, not the pointer, and both settle together. */
+@property --sheen-x{syntax:'<percentage>';inherits:true;initial-value:50%}
+@property --sheen-y{syntax:'<percentage>';inherits:true;initial-value:50%}
+/* How far the card leans, -1..1 per axis (0 when flat). The raised side throws its shadow
+   further (a tight contact shadow and a wide soft one, as real shadows have both), and its edge
+   (cards have thickness) catches a hairline of light. */
+@property --lean-x{syntax:'<number>';inherits:true;initial-value:0}
+@property --lean-y{syntax:'<number>';inherits:true;initial-value:0}
+/* Holo sheen, like the light band on a foil card: ONE soft diagonal band whose edges split into
+   pastel colours (thin-film iridescence). Like a phone screen, the glass shows its smudges only
+   where the light falls: a real fingerprint scan (ambientCG "Fingerprints 002", CC0) masks the
+   band, so marks catch more of it and clean glass a little less.
+   Glossy things also mirror the room, not only the lamp: two faint, soft panes of a window. The
+   window is far away, so its reflection slides further than the lamp's as the card leans. */
+.coco2-desktop .card-surface::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .12s;
+  background:
+    radial-gradient(15% 42% at calc(var(--sheen-x)*1.7 - 45%) calc(var(--sheen-y)*1.4 - 30%),#ffffff3a,#ffffff14 55%,transparent),
+    radial-gradient(15% 42% at calc(var(--sheen-x)*1.7 - 22%) calc(var(--sheen-y)*1.4 - 30%),#ffffff30,#ffffff10 55%,transparent),
+    linear-gradient(115deg,transparent 30%,#ff6fc443 38%,#ffd27a5e 43%,#fff4ea6a 48%,#7febff70 53%,#9f80ff5e 58%,#ff6fc438 63%,transparent 71%);
+  background-size:100% 100%,100% 100%,300% 300%;background-repeat:no-repeat;
+  background-position:0 0,0 0,calc(75% - var(--sheen-x)/2) calc(75% - var(--sheen-y)/2);
+  -webkit-mask:url('./assets/screen-smudges.webp') 0 0/506px 506px;mask:url('./assets/screen-smudges.webp') 0 0/506px 506px;
+  mix-blend-mode:screen}
+/* Fresnel: a glossy surface reflects more the more obliquely it is seen, so the band is a touch
+   fainter with the card flat and full as it leans. It shows almost at once. */
+.coco2-desktop .experience-card:hover .card-surface::after{opacity:calc(.88 + max(var(--lean-x),calc(-1*var(--lean-x)),var(--lean-y),calc(-1*var(--lean-y)))*.12)}
+/* The specular highlight sits with the band: a lamp's small, slightly warm hot core inside a soft
+   halo, and the pressed side falls slightly into shadow. The inset hairline is the raised edge
+   catching the light, and the edge tipped away falls into a hairline of shade; flat, neither
+   has any width. */
+.coco2-desktop .card-glare{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .12s;mix-blend-mode:overlay;border-radius:inherit;
+  background:radial-gradient(farthest-corner circle at var(--sheen-x) var(--sheen-y),#fff9f0 0%,#fff3e4f2 4.4%,#fff5 15%,#0000 38%,#0007 100%);
+  box-shadow:inset calc(var(--lean-x)*1.94px) calc(var(--lean-y)*1.94px) 0 #ffffffb9,inset calc(var(--lean-x)*-1.4px) calc(var(--lean-y)*-1.4px) 0 #0000008c}
+.coco2-desktop .experience-card:hover .card-glare{opacity:.69}
+body[data-motion='off'] .coco2-desktop .card-surface::after,body[data-motion='off'] .coco2-desktop .card-glare{display:none}
 .coco2-desktop .card-image-button{display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:0;background:var(--ink-3);cursor:pointer}
 .coco2-desktop .card-image-button img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--snap)}
 .coco2-desktop .experience-card:hover .card-image-button img{transform:scale(1.035)}
@@ -188,7 +229,7 @@ body{background:#0b0a0f}
 .coco2-desktop .is-soon .card-standing{color:var(--gold)}
 .coco2-desktop .is-soon .card-image-button img{filter:saturate(.45) brightness(.72)}
 .coco2-desktop .card-actions{position:absolute;z-index:4;right:8px;top:8px;display:flex;align-items:center;gap:5px;opacity:0;translate:0 5px;transition:opacity .16s,translate .22s var(--snap)}
-.coco2-desktop .experience-card:hover .card-actions,.coco2-desktop .experience-card:focus-within .card-actions,.coco2-desktop .card-actions:has(.favorite-button.active){opacity:1;translate:0 0}
+.coco2-desktop .experience-card:hover .card-actions,.coco2-desktop .experience-card:has(:focus-visible) .card-actions,.coco2-desktop .card-actions:has(.favorite-button.active){opacity:1;translate:0 0}
 .coco2-desktop .favorite-button{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:3px;background:#0b0a0fcc;color:var(--cream);cursor:pointer;transition:color .16s,transform .2s var(--snap)}
 .coco2-desktop .favorite-button:hover{color:var(--hot);transform:scale(1.12)}
 .coco2-desktop .favorite-button.active{color:var(--hot)}
@@ -207,8 +248,8 @@ body{background:#0b0a0f}
 .coco-latest-label::before{content:"";width:6px;height:6px;rotate:45deg;background:var(--hot);box-shadow:0 0 9px var(--hot);animation:coco-breathe 2s ease-in-out infinite}
 .coco2-desktop .coco-latest-card .card-image-button img{animation:coco-kenburns 16s ease-in-out infinite alternate}
 .coco2-desktop .coco-latest-card .card-image-button{overflow:hidden;-webkit-mask:linear-gradient(90deg,#000 76%,transparent);mask:linear-gradient(90deg,#000 76%,transparent)}
-.coco2-desktop .coco-latest-card:hover .card-surface,.coco2-desktop .coco-latest-card:focus-within .card-surface{transform:perspective(1800px) translateY(-3px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
-.coco2-desktop .coco-latest-card:hover .card-float,.coco2-desktop .coco-latest-card:focus-within .card-float{transform:translateY(-3px)}
+.coco2-desktop .coco-latest-card:hover .card-surface,.coco2-desktop .coco-latest-card:has(:focus-visible) .card-surface{transform:perspective(1800px) translateY(-3px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
+.coco2-desktop .coco-latest-card:hover .card-float,.coco2-desktop .coco-latest-card:has(:focus-visible) .card-float{transform:translateY(-3px)}
 .coco2-desktop .coco-latest-card .card-title{flex:none;width:100%;font-size:clamp(30px,3.6vw,50px);line-height:.94}
 .coco-latest-copy{margin:0;max-width:62ch;font-size:12px;line-height:1.45;color:var(--dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .coco2-desktop .coco-latest-card .card-actions{top:auto;right:12px;bottom:10px;opacity:1;translate:0 0}

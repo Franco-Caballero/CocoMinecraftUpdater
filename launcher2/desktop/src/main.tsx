@@ -1918,6 +1918,7 @@ function App(){
         <div className="card-title" title={entry.name}>{entry.name}</div>
         {latestCard&&<p className="coco-latest-copy">{entry.description}</p>}
       </div>
+      <i className="card-glare" aria-hidden="true"/>
       </div>
       <div className="card-float">
         {spotlit&&<div className="card-spotlight">

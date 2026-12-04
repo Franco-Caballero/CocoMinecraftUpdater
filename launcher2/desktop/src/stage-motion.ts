@@ -10,8 +10,7 @@ export function tiltFor(x:number,y:number,width:number,height:number){
     rotateX:(.5-ny)*MAX_TILT_DEGREES*2,
     rotateY:(nx-.5)*MAX_TILT_DEGREES*2,
     glareX:nx*100,
-    glareY:ny*100,
-  };
+    glareY:ny*100,  };
 }
 
 /** Delegated, so a grid of any size costs one listener. */
@@ -21,7 +20,7 @@ export function attachCardTilt(root:HTMLElement){
   let frame=0;
   const clear=()=>{
     if(!card)return;
-    for(const name of ['--tilt-x','--tilt-y','--glare-x','--glare-y'])card.style.removeProperty(name);
+    for(const name of ['--tilt-x','--tilt-y','--glare-x','--glare-y','--sheen-x','--sheen-y','--lean-x','--lean-y'])card.style.removeProperty(name);
     card=null;
   };
   const paint=()=>{
@@ -37,7 +36,12 @@ export function attachCardTilt(root:HTMLElement){
     card.style.setProperty('--tilt-y',`${tilt.rotateY.toFixed(2)}deg`);
     card.style.setProperty('--glare-x',`${tilt.glareX.toFixed(0)}%`);
     card.style.setProperty('--glare-y',`${tilt.glareY.toFixed(0)}%`);
-  };
+    // Where a fixed light reflects: the side rising toward the viewer, opposite the pointer.
+    card.style.setProperty('--sheen-x',`${(100-tilt.glareX).toFixed(1)}%`);
+    card.style.setProperty('--sheen-y',`${(100-tilt.glareY).toFixed(1)}%`);
+    // How far the card leans, -1..1: the side under the pointer goes down, the other rises.
+    card.style.setProperty('--lean-x',((tilt.glareX-50)/50).toFixed(3));
+    card.style.setProperty('--lean-y',((tilt.glareY-50)/50).toFixed(3));  };
   const move=(next:PointerEvent)=>{event=next;if(!frame)frame=requestAnimationFrame(paint);};
   const leave=()=>{event=null;clear();};
   root.addEventListener('pointermove',move,{passive:true});

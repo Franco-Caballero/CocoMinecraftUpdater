@@ -27,7 +27,7 @@
 /* Once in place, the newest card keeps a short celebration so the eye finds it. */
 .coco2-desktop .coco-latest-card.is-arriving .card-surface{animation:coco-arrive-glow 2.6s ease-out .9s both}
 .coco2-desktop .coco-latest-card.is-arriving .card-surface::before{opacity:1;animation:coco-orbit 1.8s linear .9s 3}
-.coco2-desktop .coco-latest-card.is-arriving .card-surface::after{opacity:1;background:linear-gradient(105deg,transparent 30%,#ffffff40 48%,transparent 66%);background-size:250% 100%;background-repeat:no-repeat;animation:coco-arrive-sheen 1.4s ease-in-out 1s 2 both}
+.coco2-desktop .coco-latest-card.is-arriving .card-surface::after{opacity:1;background:linear-gradient(105deg,transparent 30%,#ffffff40 48%,transparent 66%);background-size:250% 100%;background-repeat:no-repeat;background-position:0 0;background-blend-mode:normal;mix-blend-mode:screen;filter:none;-webkit-mask:none;mask:none;animation:coco-arrive-sheen 1.4s ease-in-out 1s 2 both}
 .coco2-desktop .coco-latest-card.is-arriving .coco-latest-label{animation:coco-arrive-label 1.2s var(--snap) 1s both}
 
 @keyframes coco-arrive-glow{

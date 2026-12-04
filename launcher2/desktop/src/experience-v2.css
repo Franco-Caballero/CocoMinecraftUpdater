@@ -331,7 +331,7 @@ body[data-motion='off'] .coco2-desktop .card-hover-video{display:none}
 .coco2-desktop .detail-drawer{z-index:61;top:75px}
 .coco2-desktop .navigation .nav-link.active{transition:background .24s var(--ease),border-color .24s var(--ease),box-shadow .3s var(--ease)}
 .coco2-desktop .navigation .nav-link.active svg{filter:drop-shadow(0 0 8px #d39cff5e)}
-.coco2-desktop .experience-card:focus-within{border-color:#ca97f1a3;box-shadow:0 15px 37px #05020b78,0 0 0 1px #a86ddd28}
+.coco2-desktop .experience-card:has(:focus-visible){border-color:#ca97f1a3;box-shadow:0 15px 37px #05020b78,0 0 0 1px #a86ddd28}
 @media(max-width:1250px){.coco2-desktop .coco-catalog-feed .experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 @media(max-width:720px){
